@@ -36,26 +36,56 @@ tableBody.appendChild(exampleRow);
 
 // ITERATION 1 - Display 3 contacts
 // Get the first 3 contacts from the 'contacts' array.
-const threeContacts = contacts.splice(0, 3);
+    // Splice 1 element from the contacts array at the random index
+const threeRandomIndex = Math.floor(Math.random() * contacts.length);
+const threeContacts = contacts.splice(threeRandomIndex, 3);
+// Get the element from the spliced array //const threeContacts = contacts.splice(0, 3);
 
-// Your code goes here ...
-
+threeContacts.forEach((contact) => {
+  console.log(contact)
+  const newRow = document.createElement("tr")
+  newRow.innerHTML = `
+  <td> <img src="${contact.pictureUrl}" /> </td>
+  <td> ${contact.name} </td>
+  <td> ${contact.popularity.toFixed(2)} </td>
+  <td> <button class="btn-delete">Delete</button></td>
+ <td> <button class="btn-like">
+    <img src="./images/icon.png" alt="like" />
+</button> </td>`
+tableBody.appendChild(newRow)
+});
 
   
   // ITERATION 2 - Delete Buttons
-  
-  // Your code goes here ...
+  const deleteButtons = document.querySelectorAll(".btn-delete");
+
+  deleteButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+          console.log("Delete button clicked")
+          button.parentElement.parentElement.remove();
+      })
+  })
+
   
   
 
-  // ITERATION 3 - Like Buttons
+  // ITERATION 3 - Like Buttons... super interesting to change here the CSS class
+  const likeButtons = document.querySelectorAll(".btn-like")
 
-  // Your code goes here ...
+  likeButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        console.log("I like Ginki")
+        button.classList.toggle("selected")
+    })
+})
+
+  
 
   
   
+
 
 
 // Bonus: ITERATION 4 - Add Random Contacts
 
-// Your code goes here ...
+// Your code goes here 
